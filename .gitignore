@@ -1,0 +1,12 @@
+node_modules
+.next
+sumber
+video-scan
+video-notes.md
+gemini-raw
+alat/profil
+uji
+docs
+*.log
+*.tsbuildinfo
+.env*

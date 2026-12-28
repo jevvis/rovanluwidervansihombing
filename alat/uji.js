@@ -1,0 +1,15 @@
+(async()=>{const h={},t=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)];document.documentElement.style.scrollBehavior='auto';
+const ke=async(s,f=0)=>{scrollTo(0,q(s).getBoundingClientRect().top+scrollY+f*innerHeight);await t(500)},fps=async()=>{let n=0;const j=performance.now(),f=()=>{n++;if(performance.now()-j<1500)requestAnimationFrame(f)};requestAnimationFrame(f);await t(1600);return Math.round(n/1.5)}
+const isi=(e,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}))}
+h.fpsSampul=await fps();
+{let n=0,y0=q('#langkah-0').offsetTop,y1=q('#langkah-4').offsetTop;const j=performance.now();await new Promise(r=>{const f=()=>{n++;const u=(performance.now()-j)/4000;scrollTo(0,y0+(y1-y0)*Math.min(1,u));u<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});h.fpsGulir=Math.round(n/4)}
+await t(400);h.fpsJalan=await fps();
+h.tahap=[];for(let i=0;i<5;i++){await ke('#langkah-'+i);h.tahap.push(q('.tahap [aria-current]')?.innerText)}
+await ke('#langkah-2');const G=A('.papan input');h.lurus={};for(const [e,f] of [[0.1,0],[0.42,0],[0.42,-0.3],[0.8,0.6]]){isi(G[0],e);isi(G[1],f);await t(700);h.lurus[e+'/'+f]=[...A('.ukuran dd').map(x=>x.innerText),q('.ukuran [role=status]').innerText,q('.putaran').innerText,q('.jarum').getAttribute('transform')]}
+isi(G[0],0.42);isi(G[1],-0.3);await ke('#gambar');h.lembar=[];for(const b of A('.daftar button')){b.click();await t(200);h.lembar.push(q('.kertas img').alt)}
+await ke('.robot',-.05);await t(1500);{const v=q('.robot video');h.video=['jalan '+!v.paused,'bisu '+v.muted,Math.round(v.duration)];for(const b of A('.robot li button')){b.click();await t(700);h.video.push(b.innerText+' '+v.currentTime.toFixed(1)+' '+b.getAttribute('aria-current'))}await ke('#kontak');await t(500);h.video.push('jeda di luar layar '+v.paused)}h.sertifikat=[];for(const b of A('.dinding button')){b.click();await t(150);const g=q('dialog img');await g.decode().catch(()=>{});h.sertifikat.push(q('dialog').open+' '+g.naturalWidth);q('dialog button').click();await t(80)}h.dialogTutup=!q('dialog').open
+h.nav=[];for(const a of A('.atas nav a')){a.click();await t(700);h.nav.push(a.hash+' '+Math.round(q(a.hash).getBoundingClientRect().top)+' '+(a.getAttribute('aria-current')||'TIDAK'))}
+const j=q('.kontak h2').innerText;q('.bahasa').click();await t(300);h.bahasa=[j,q('.kontak h2').innerText,document.documentElement.lang];q('.bahasa').click();await t(200);
+if(getComputedStyle(q('.tombol-menu')).display!=='none'){q('.tombol-menu').click();await t(400);h.menu=getComputedStyle(q('#menu')).visibility;dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));await t(400);h.menuTutup=getComputedStyle(q('#menu')).visibility}
+h.unduh=[];for(const a of A('a[download]')){const r=await fetch(a.href,{method:'HEAD'});h.unduh.push(a.pathname+' '+r.status)}
+await ke('#pengalaman');await t(600);A('img').forEach(i=>i.loading='eager');await t(1200);h.putus=A('img').filter(i=>!i.naturalWidth).map(i=>i.src);return JSON.stringify(h,null,1)})()
