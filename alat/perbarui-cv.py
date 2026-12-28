@@ -1,4 +1,4 @@
-# CV klien + dua tambahan yang diminta (pengabdian, robot). Halaman 1 tidak disentuh; halaman 2 ditulis ulang di posisi yang sama, bagian bawah turun.
+# CV klien + dua tambahan yang diminta (pengabdian, robot). Halaman 1 hanya ditambah link portofolio; halaman 2 ditulis ulang di posisi yang sama, bagian bawah turun.
 # python -I alat/perbarui-cv.py <cv asli> <cv baru>
 import fitz,sys
 F='C:/flutter-sdk/flutter/bin/cache/artifacts/material_fonts/roboto-%s.ttf'
@@ -35,4 +35,11 @@ tulis(35,418.3,'PENGABDIAN MASYARAKAT HIMPUNAN MAHASISWA MESIN ITPLN','Roboto-Bo
 rata(442.2,'Menjadi anggota tim perlengkapan pada kegiatan pengabdian masyarakat di Kabupaten Bogor serta ikut mengerjakan perakitan kincir air bersama tim.')
 tulis(35,474,'PROYEK','Roboto-Bold');garis(481.9);tulis(35,497,'ROBOT PEMBERSIH SAMPAH','Roboto-Bold');kanan(497,'Juli 2025');tulis(35,508.4,'Proyek Kelompok Mata Kuliah Capstone Design','Roboto-Bold')
 rata(520.9,'Menggambar rakitan dan komponen robot dalam 7 lembar gambar kerja yang menjadi bagian dari pembuatan robot bersama kelompok, dari perakitan rangka hingga uji coba.')
-T.write_text(n);h2.subset_fonts();b=fitz.open();b.insert_pdf(a,from_page=0,to_page=0);b.insert_pdf(h2);b.set_metadata({k:v for k,v in a.metadata.items() if k in('title','author')});b.save(sys.argv[2],garbage=4,deflate=True)
+T.write_text(n);h2.subset_fonts();b=fitz.open();b.insert_pdf(a,from_page=0,to_page=0);b.insert_pdf(h2)
+# Halaman 1 hanya ditambah satu baris: link portofolio yang bisa diklik, di bawah baris kontak.
+U='https://rovanluwidervansihombing.vercel.app';h1=fitz.open();m=h1.new_page(width=p.rect.width,height=p.rect.height);A,B='Portofolio: ',U[8:]
+w=lambda t:font['Roboto-Bold'].text_length(t,9.96);x=(m.rect.width-w(A+B))/2;x2=x+w(A)
+for x0,t,warna in((x,A,(0,0,0)),(x2,B,(5/255,99/255,193/255))):W=fitz.TextWriter(m.rect,color=warna);W.append((x0,71.5),t,font=font['Roboto-Bold'],fontsize=9.96);W.write_text(m)
+m.draw_line((x2,73),(x2+w(B),73),color=(5/255,99/255,193/255),width=.5);h1.subset_fonts()
+b[0].show_pdf_page(b[0].rect,h1,0);b[0].insert_link({'kind':fitz.LINK_URI,'from':fitz.Rect(x2,62,x2+w(B),74),'uri':U})
+b.set_metadata({k:v for k,v in a.metadata.items() if k in('title','author')});b.save(sys.argv[2],garbage=4,deflate=True)
