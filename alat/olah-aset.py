@@ -38,4 +38,4 @@ if 'sertifikat' in mau:
         if o=='ideathon':i=i.crop((int(i.width*.035),int(i.height*.07),int(i.width*.965),int(i.height*.93)))
         simpan(kecil(i,1200),'s-'+o+'.webp',80)
 if 'lembar' in mau:
-    for h in range(7):i=pdf('ETIKET ROBOT PEMBERSIH SAMPAH KELOMPOK 2.pdf',h,1800).convert('L').convert('RGB');simpan(i,f'lembar-{h+1}.webp',70);i.crop((96,216,1704,(1680 if h==0 else 1984))).save(G+f'gb-{h+1}.webp',quality=78,method=6)
+    for h in range(7):i=pdf('ETIKET ROBOT PEMBERSIH SAMPAH KELOMPOK 2.pdf',h,1800).convert('L').convert('RGB');simpan(i,f'lembar-{h+1}.webp',70);i=i.crop((88,216,1704,(1705 if h==0 else 2180)));k=ImageOps.invert(i.convert('L')).point(lambda v:255 if v>40 else 0).getbbox();print('isi',h+1,k,i.size);ImageOps.expand(i.crop(k),48,'white').save(G+f'gb-{h+1}.webp',quality=78,method=6)
